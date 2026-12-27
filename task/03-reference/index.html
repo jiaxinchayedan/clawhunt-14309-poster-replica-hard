@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>苇浪坪音乐节海报设计稿复刻 · 平面海报复刻 · Visual Coding 参考设计复刻 · 困难</title>
+<link rel="stylesheet" href="assets/poster.css">
+</head>
+<body>
+<noscript>
+  <p class="noscript-note">本页的票种表与场次文案由 src/poster-data.js 渲染，需要启用 JavaScript 才能看到完整海报。</p>
+</noscript>
+
+<header id="toolbar" role="toolbar" aria-label="画板工具条">
+  <span class="toolbar-brand">苇浪坪音乐节 · 海报设计稿复刻</span>
+  <div class="toolbar-sessions" id="session-group" role="group" aria-label="场次切换"></div>
+  <button type="button" id="guide-toggle" class="switch" role="switch" aria-checked="false">
+    <span class="switch-dot" aria-hidden="true"></span>
+    <span class="switch-label">辅助线</span>
+  </button>
+</header>
+
+<main id="stage">
+  <div id="artboard" data-guides="off" data-session="fri" aria-label="海报画板 1200×720">
+    <svg id="layer-bg" class="layer layer-shape" width="1200" height="720" viewBox="0 0 1200 720" aria-hidden="true">
+      <rect class="shape-main" x="0" y="0" width="1200" height="720" fill="#F6EFE0"></rect>
+    </svg>
+    <svg id="layer-slant" class="layer layer-shape" width="1200" height="430" viewBox="0 290 1200 430" aria-hidden="true">
+      <polygon class="shape-main" points="0,330 1200,470 1200,720 0,720" fill="#4A2B5E"></polygon>
+      <polygon class="shape-accent" points="0,290 1200,430 1200,470 0,330" fill="#C2255C"></polygon>
+    </svg>
+    <div id="layer-title" class="layer layer-text"></div>
+    <div id="layer-subtitle" class="layer layer-text"></div>
+    <div id="layer-datebar" class="layer layer-text"></div>
+    <div id="layer-tiers" class="layer layer-text"></div>
+    <div id="layer-organizer" class="layer layer-text"></div>
+    <div id="guides" aria-hidden="true"></div>
+  </div>
+</main>
+
+<script src="src/poster-data.js"></script>
+<script src="assets/poster.js"></script>
+</body>
+</html>

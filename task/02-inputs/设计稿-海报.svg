@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Microsoft YaHei, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, sans-serif">
+<title>苇浪坪音乐节海报设计稿（自绘分层稿，虚构）</title>
+<desc>自绘分层设计稿：七个图层按层叠顺序自下而上排列，&lt;g id&gt; 与 海报标注.json 的图层 id 一一对应；画面为第一场次（8月27日 周五）的状态。</desc>
+<g id="bg" data-layer="背景底色" data-z="1">
+<rect class="shape-main" x="0" y="0" width="1200" height="720" fill="#F6EFE0"/>
+</g>
+<g id="slant" data-layer="斜切色块" data-z="2">
+<polygon class="shape-main" points="0,330 1200,470 1200,720 0,720" fill="#4A2B5E"/>
+<polygon class="shape-accent" points="0,290 1200,430 1200,470 0,330" fill="#C2255C"/>
+</g>
+<g id="tiers" data-layer="三行票种表" data-z="3">
+<rect class="plate" x="64.5" y="420.5" width="559" height="65" rx="7.5" ry="7.5" fill="#D9D3C7" stroke="#B9B1A2" stroke-width="1"/>
+<text x="84" y="453" font-size="24" fill="#6B655C" font-weight="700" text-anchor="start" dominant-baseline="central">学生票</text>
+<text x="404" y="453" font-size="24" fill="#6B655C" font-weight="600" text-anchor="end" dominant-baseline="central">¥199</text>
+<text x="524" y="453" font-size="24" fill="#6B655C" font-weight="600" text-anchor="end" dominant-baseline="central">余票 0</text>
+<rect class="flag" x="539" y="436.6" width="60" height="32.8" rx="16.4" ry="16.4" fill="#6B655C"/>
+<text x="569" y="453" font-size="24" fill="#F6EFE0" font-weight="700" text-anchor="middle" dominant-baseline="central">售罄</text>
+<rect class="plate" x="64.5" y="496.5" width="559" height="65" rx="7.5" ry="7.5" fill="#FFFDF8" stroke="#CFC5B3" stroke-width="1"/>
+<text x="84" y="529" font-size="24" fill="#2A1B3D" font-weight="700" text-anchor="start" dominant-baseline="central">标准票</text>
+<text x="404" y="529" font-size="24" fill="#2A1B3D" font-weight="600" text-anchor="end" dominant-baseline="central">¥299</text>
+<text x="524" y="529" font-size="24" fill="#2A1B3D" font-weight="600" text-anchor="end" dominant-baseline="central">余票 213</text>
+<rect class="plate" x="64.5" y="572.5" width="559" height="65" rx="7.5" ry="7.5" fill="#FFFDF8" stroke="#CFC5B3" stroke-width="1"/>
+<text x="84" y="605" font-size="24" fill="#2A1B3D" font-weight="700" text-anchor="start" dominant-baseline="central">尊享票</text>
+<text x="404" y="605" font-size="24" fill="#2A1B3D" font-weight="600" text-anchor="end" dominant-baseline="central">¥499</text>
+<text x="524" y="605" font-size="24" fill="#2A1B3D" font-weight="600" text-anchor="end" dominant-baseline="central">余票 56</text>
+<rect class="plate" x="64.5" y="650.5" width="559" height="49" rx="7.5" ry="7.5" fill="#FFFDF8" stroke="#C2255C" stroke-width="1"/>
+<text x="84" y="675" font-size="24" fill="#2A1B3D" font-weight="600" text-anchor="start" dominant-baseline="central">合计余票</text>
+<text x="604" y="675" font-size="24" fill="#2A1B3D" font-weight="800" text-anchor="end" dominant-baseline="central">269</text>
+</g>
+<g id="organizer" data-layer="主办方条" data-z="4">
+<rect class="plate" x="660.5" y="600.5" width="475" height="59" rx="9.5" ry="9.5" fill="#C2255C" stroke="#F6EFE0" stroke-width="1"/>
+<text x="898" y="630" font-size="20" fill="#F6EFE0" font-weight="500" text-anchor="middle" dominant-baseline="central">主办：苇浪坪音乐节组委会｜协办：苇浪坪管理处</text>
+</g>
+<g id="datebar" data-layer="日期地点条" data-z="5">
+<rect class="plate" x="700.5" y="64.5" width="435" height="103" rx="5.5" ry="5.5" fill="#4A2B5E" stroke="#C2255C" stroke-width="1"/>
+<text x="724" y="96.2" font-size="24" fill="#F6EFE0" font-weight="600" text-anchor="start" dominant-baseline="central">2027.08.27（周五）18:30 开场</text>
+<text x="724" y="135.8" font-size="24" fill="#F6EFE0" font-weight="400" text-anchor="start" dominant-baseline="central">苇浪坪 · 露天草坪</text>
+</g>
+<g id="subtitle" data-layer="副标题" data-z="6">
+<text x="64" y="263" font-size="28" fill="#C2255C" font-weight="600" text-anchor="start" dominant-baseline="central">夏末的芦苇、晚风与两夜现场</text>
+</g>
+<g id="title" data-layer="主标题" data-z="7">
+<text x="64" y="86.3" font-size="76" fill="#2A1B3D" font-weight="800" text-anchor="start" dominant-baseline="central">苇浪坪音乐节</text>
+<text x="64" y="173.7" font-size="76" fill="#2A1B3D" font-weight="800" text-anchor="start" dominant-baseline="central">周五夜场</text>
+</g>
+</svg>

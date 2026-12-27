@@ -1,0 +1,402 @@
+/* 苇浪坪音乐节海报设计稿复刻 —— 画板 1200×720，1:1 CSS px，不缩放、不写响应式。
+   七个图层的 left / top / width / height 与 z-index 对应 02-inputs/海报标注.json 的包围盒与层叠顺序；
+   文字图层的 font-size / color 对应标注表的字号与色值；底板色与 1 像素描边对应标注表的 plate / plateEdge；
+   余票与合计余票由 assets/poster.js 现算。 */
+
+html {
+  /* 画板固定 1200px 且不缩放。1200 宽视口下页面高于视口，若纵向滚动条占布局宽度，
+     画板会被挤出一条横向滚动条；因此让滚动条不占布局宽度，页面仍可纵向滚动。 */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #D8D0C2;
+  color: #2A1B3D;
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+    "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------- 无脚本提示（首屏顶部） */
+.noscript-note {
+  margin: 0;
+  padding: 10px 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  background: #C2255C;
+  color: #F6EFE0;
+}
+
+/* ---------------------------------------------------------------- 工具条 */
+#toolbar {
+  height: 56px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 24px;
+  background: #1E1626;
+  color: #F6EFE0;
+  font-size: 15px;
+}
+
+.toolbar-brand {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toolbar-sessions {
+  display: flex;
+  gap: 10px;
+}
+
+.session-btn {
+  appearance: none;
+  border: 1px solid rgba(246, 239, 224, 0.35);
+  background: transparent;
+  color: #F6EFE0;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 7px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.session-btn:hover {
+  background: rgba(246, 239, 224, 0.12);
+}
+
+.session-btn:focus-visible,
+.switch:focus-visible {
+  outline: 2px solid #22B8CF;
+  outline-offset: 2px;
+}
+
+.session-btn[aria-pressed="true"] {
+  background: #C2255C;
+  border-color: #C2255C;
+  color: #F6EFE0;
+  font-weight: 700;
+}
+
+.switch {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #F6EFE0;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.switch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(246, 239, 224, 0.35);
+}
+
+.switch[aria-checked="true"] .switch-dot {
+  background: #22B8CF;
+}
+
+/* ---------------------------------------------------------------- 画板与图层 */
+#stage {
+  /* 固定 1200 宽并用 auto 外边距居中：窄于 1200 的视口下外边距取 0，画板左缘仍在文档 x=0，可横向滚到。 */
+  width: 1200px;
+  margin: 0 auto;
+  padding: 16px 0 24px;
+}
+
+#artboard {
+  position: relative;
+  width: 1200px;
+  height: 720px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(30, 22, 38, 0.28);
+}
+
+.layer {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.layer-shape {
+  display: block;
+}
+
+#layer-bg {
+  left: 0;
+  top: 0;
+  width: 1200px;
+  height: 720px;
+  z-index: 1;
+}
+
+#layer-slant {
+  left: 0;
+  top: 290px;
+  width: 1200px;
+  height: 430px;
+  z-index: 2;
+}
+
+#layer-tiers {
+  left: 64px;
+  top: 420px;
+  width: 560px;
+  height: 280px;
+  z-index: 3;
+}
+
+#layer-organizer {
+  left: 660px;
+  top: 600px;
+  width: 476px;
+  height: 60px;
+  z-index: 4;
+}
+
+#layer-datebar {
+  left: 700px;
+  top: 64px;
+  width: 436px;
+  height: 104px;
+  z-index: 5;
+}
+
+#layer-subtitle {
+  left: 64px;
+  top: 240px;
+  width: 500px;
+  height: 46px;
+  z-index: 6;
+}
+
+#layer-title {
+  left: 64px;
+  top: 28px;
+  width: 620px;
+  height: 204px;
+  z-index: 7;
+}
+
+/* ---------------------------------------------------------------- 文字图层 */
+#layer-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 76px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #2A1B3D;
+}
+
+.title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+#layer-subtitle {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #C2255C;
+}
+
+.subtitle-line {
+  white-space: nowrap;
+}
+
+#layer-datebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 24px;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #F6EFE0;
+  background: #4A2B5E;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #C2255C;
+}
+
+.date-line {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.venue-line {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+#layer-organizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #F6EFE0;
+  background: #C2255C;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #F6EFE0;
+}
+
+.organizer-line {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- 票种表 */
+#layer-tiers {
+  display: flex;
+  flex-direction: column;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #2A1B3D;
+}
+
+.tier-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tier-row {
+  height: 66px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 80px 110px 70px;
+  column-gap: 10px;
+  align-items: center;
+  padding: 0 20px;
+  color: #2A1B3D;
+  background: #FFFDF8;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #CFC5B3;
+}
+
+.tier-name {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tier-price {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tier-left {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tier-flag {
+  justify-self: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #6B655C;
+  color: #F6EFE0;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tier-flag:empty {
+  display: none;
+}
+
+/* 余票为 0 的行置灰并标「售罄」；未售罄行样式不变。 */
+.tier-row.is-soldout {
+  color: #6B655C;
+  background: #D9D3C7;
+  box-shadow: inset 0 0 0 1px #B9B1A2;
+}
+
+.tier-total {
+  margin-top: 12px;
+  height: 50px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: #FFFDF8;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #C2255C;
+}
+
+.tier-total-label {
+  font-weight: 600;
+}
+
+.tier-total-value {
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------------- 辅助线 */
+#guides {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1200px;
+  height: 720px;
+  z-index: 100;
+  display: none;
+  pointer-events: none;
+}
+
+#artboard[data-guides="on"] #guides {
+  display: block;
+}
+
+.guide {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed #22B8CF;
+}
+
+.guide-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  background: #22B8CF;
+  color: #06202A;
+  white-space: nowrap;
+}
+
+.guide--above .guide-label {
+  top: -20px;
+}

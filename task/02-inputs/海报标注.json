@@ -1,0 +1,156 @@
+{
+  "artboard": {
+    "width": 1200,
+    "height": 720,
+    "unit": "px",
+    "scale": "1:1"
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "name": "背景底色",
+      "kind": "shape",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 720
+      },
+      "z": 1,
+      "fill": "#F6EFE0",
+      "shapes": [
+        {
+          "tag": "rect",
+          "role": "main",
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "slant",
+      "name": "斜切色块",
+      "kind": "shape",
+      "box": {
+        "x": 0,
+        "y": 290,
+        "w": 1200,
+        "h": 430
+      },
+      "z": 2,
+      "fill": "#4A2B5E",
+      "fillAccent": "#C2255C",
+      "shapes": [
+        {
+          "tag": "polygon",
+          "role": "main",
+          "points": "0,330 1200,470 1200,720 0,720"
+        },
+        {
+          "tag": "polygon",
+          "role": "accent",
+          "points": "0,290 1200,430 1200,470 0,330"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "name": "主标题",
+      "kind": "text",
+      "box": {
+        "x": 64,
+        "y": 28,
+        "w": 620,
+        "h": 204
+      },
+      "z": 7,
+      "fontSize": 76,
+      "color": "#2A1B3D"
+    },
+    {
+      "id": "subtitle",
+      "name": "副标题",
+      "kind": "text",
+      "box": {
+        "x": 64,
+        "y": 240,
+        "w": 500,
+        "h": 46
+      },
+      "z": 6,
+      "fontSize": 28,
+      "color": "#C2255C"
+    },
+    {
+      "id": "datebar",
+      "name": "日期地点条",
+      "kind": "text",
+      "box": {
+        "x": 700,
+        "y": 64,
+        "w": 436,
+        "h": 104
+      },
+      "z": 5,
+      "fontSize": 24,
+      "color": "#F6EFE0",
+      "plate": "#4A2B5E",
+      "plateEdge": "#C2255C"
+    },
+    {
+      "id": "tiers",
+      "name": "三行票种表",
+      "kind": "text",
+      "box": {
+        "x": 64,
+        "y": 420,
+        "w": 560,
+        "h": 280
+      },
+      "z": 3,
+      "fontSize": 24,
+      "color": "#2A1B3D",
+      "plate": "#FFFDF8",
+      "plateEdge": "#CFC5B3",
+      "totalPlateEdge": "#C2255C"
+    },
+    {
+      "id": "organizer",
+      "name": "主办方条",
+      "kind": "text",
+      "box": {
+        "x": 660,
+        "y": 600,
+        "w": 476,
+        "h": 60
+      },
+      "z": 4,
+      "fontSize": 20,
+      "color": "#F6EFE0",
+      "plate": "#C2255C",
+      "plateEdge": "#F6EFE0"
+    }
+  ],
+  "stackingOrder": [
+    "bg",
+    "slant",
+    "tiers",
+    "organizer",
+    "datebar",
+    "subtitle",
+    "title"
+  ],
+  "soldOut": {
+    "color": "#6B655C",
+    "plate": "#D9D3C7",
+    "label": "售罄"
+  },
+  "plateEdge": {
+    "width": 1,
+    "page": "CSS inset box-shadow（不占布局宽度）",
+    "design": "SVG stroke-width=1，矩形向内收 0.5 使描边完全落在框内"
+  },
+  "note": "画板用户单位 1:1 CSS px，不缩放；box 为图层包围盒（相对画板左上角）；z 为层叠顺序（1 在最下）；文字图层的 fontSize 与 color 为图层基准字号与文字色，plate 为底板色（票种表的 plate 即未售罄行的基准底板色），plateEdge 为底板描边色。"
+}
